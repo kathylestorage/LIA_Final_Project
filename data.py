@@ -27,3 +27,21 @@ def load_data(path=FILE):
           raise SystemExit(f"File not found: {path}. Place the CSV next to this script.")
      print(f"Loaded {df.shape[0]} rows and {df.shape[1]} columns from {path}")
      return df
+
+def examine_data(df):
+     """Print an overview of the data: columns, types, missing values, statistics"""
+     print("\n--- First 5 rows ---")
+     print(df.head())
+
+     print("\n--- Columns and data types ---")
+     print(df.dtypes)
+
+     print("\n--- Missing values per column ---")
+     print(df.isna().sum())
+
+     print("\n--- Duplicate rows ---")
+     print(df.duplicated().sum())
+
+     print("\n--- Summary statistics (numeric columns) ---")
+     print(df.describe())
+
