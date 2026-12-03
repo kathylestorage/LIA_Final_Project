@@ -22,7 +22,8 @@ def prepare_xy(x_values, y_values):
 
 
 def calculate_mae(measured, predicted):
-    """Calculates the Mean Absolute Error."""
+    """Calculates the Mean Absolute Error. The average size of the
+    prediction error, ignoring if it's above or below."""
     # find the error for each point (measured - predicted)
     errors = []
     for i in range(len(measured)):
@@ -31,7 +32,7 @@ def calculate_mae(measured, predicted):
     # add up the size of each error
     total_error = 0
     for error in errors:
-        total_error += abs(error) # ignores signs
+        total_error += abs(error) # abs ignores signs
 
     # average error
     mae = total_error / len(errors)
