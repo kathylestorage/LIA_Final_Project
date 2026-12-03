@@ -8,10 +8,11 @@ from sklearn.metrics import mean_absolute_error, r2_score
 
 def prepare_xy(x_values, y_values):
 
-    """Changes my two lists into NumPy arrays for scikit-learn.
+    """Changes the two lists into NumPy arrays for scikit-learn.
     x_values = temperatures, y_values = pH values.
     """
-    # scikit-learn needs X as a 2D array...one row per measurement, one column
+    # scikit-learn expects X as a 2D array...one row per measurement, one column
+    # Lesson 10
     X = np.array(x_values).reshape(-1,1)
 
     # y can stay 1D: just a list of the values we want to predict
