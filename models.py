@@ -4,7 +4,7 @@
 import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
-from sklearn.metrics import mean_absolute_error, r2_score
+
 
 def prepare_xy(x_values, y_values):
 
@@ -19,3 +19,21 @@ def prepare_xy(x_values, y_values):
     y = np.array(y_values)
 
     return X, y
+
+
+def calculate_mae(measured, predicted):
+    """Calculates the Mean Absolute Error."""
+    # find the error for each point (measured - predicted)
+    errors = []
+    for i in range(len(measured)):
+        errors.append(abs(measured[i] - predicted[i]))
+
+    # add up the size of each error
+    total_error = 0
+    for error in errors:
+        total_error += abs(error) # ignores signs
+
+    # average error
+    mae = total_error / len(errors)
+
+    return mae
