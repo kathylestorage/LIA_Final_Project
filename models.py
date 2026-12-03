@@ -51,4 +51,7 @@ def linear_model(X,y):
     # predict y for every x
     y_predict = model.predict(X)
 
-    return y_predict
+    slope = model.coef_[0]
+    intercept = model.intercept_
+    mae = calculate_mae(y, y_predict)
+    return slope, intercept, y_predict, mae
