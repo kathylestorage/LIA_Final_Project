@@ -38,3 +38,17 @@ def calculate_mae(measured, predicted):
     mae = total_error / len(errors)
 
     return mae
+
+
+def linear_model(X,y):
+    """Linear Regression model with polynomial features"""
+
+    model = LinearRegression() # create the model
+
+    # train it:
+    model.fit(X, y)
+
+    # predict y for every x
+    y_predict = model.predict(X)
+
+    return y_predict
