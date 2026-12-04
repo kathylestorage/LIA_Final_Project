@@ -57,17 +57,19 @@ def linear_model(X,y):
     return slope, intercept, y_predict, mae
 
 def poly_model(X, y, degree):
+    """Fits a polynomial curve to the data and returns the
+        predictions and MAE."""
 
-    # add x2, x3...columns to X
+    # add x², x³...columns to X
     poly = PolynomialFeatures(degree=degree)
     X_poly = poly.fit_transform(X)
 
-    #create/train model
+    # create and train the model on the new columns
     model = LinearRegression()
     model.fit(X_poly, y)
 
-    # predict y for every x
+    # predict y for every x (used to draw the curve)
     y_predict = model.predict(X_poly)
 
-    mae = calculate_mae(y, y_predict) #call
+    mae = calculate_mae(y, y_predict) # average error of the curve
     return y_predict, mae
