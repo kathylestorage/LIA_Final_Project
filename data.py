@@ -45,3 +45,27 @@ def examine_data(df):
      print("\n--- Summary statistics (numeric columns) ---")
      print(df.describe())
 
+def process_data(df):
+     """Clean the data: fix types, remove duplicates, handle missing and invalid values."""
+     df = df.copy()
+     n_start = len(df)
+
+     #1. Remove exact duplicate rows
+     df = df.drop_duplicates()
+
+     #2. Convert date column to datetime, values that can't be parsed become NaT
+     df[DATE_COL] = pd.to_datetime(df[DATE_COL], errors="coerce")
+
+     #3. Force analysis columns to numeric, text that is invalid becomes NaN
+     for col in (SST_COL, PH_COL, SPECIES_COL):
+          df[col] = pd.to_numeric(df[col], errors="coerce")
+
+     #4. Drop rows missing any variable needed for the analysis
+     df = df.dropna(subset=[DATE_COL, SST_COL, PH_COL, SPECIES_COL])
+
+     #5. Remove physically invalid values
+     for col, (low, high) in VALID_RANGES.items():
+          if low is not None:
+               df = df[df[col] >= low]
+          if high is not None:
+               df = df[df[col] <= high]
