@@ -75,3 +75,11 @@ def process_data(df):
      print(f"\nCleaning complete: {n_start} -> {len(df)} rows")
            f"({n_start - len(df)} removed)")
      return df
+
+def main():
+     data = load_data()
+     examine_data(data)
+     processed = process_data(data)
+     print(processed.head())
+
+main()
