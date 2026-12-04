@@ -58,7 +58,8 @@ def linear_model(X,y):
 
 def poly_model(X, y, degree):
     """Fits a polynomial curve to the data and returns the
-        predictions and MAE."""
+        predictions and MAE.
+    """
 
     # add x², x³...columns to X
     poly = PolynomialFeatures(degree=degree)
@@ -73,3 +74,18 @@ def poly_model(X, y, degree):
 
     mae = calculate_mae(y, y_predict) # average error of the curve
     return y_predict, mae
+
+def compare_models(slope, intercept, mae_linear, mae_poly):
+    """Prints the linear equation and both MAEs, then says
+    which model fits the data better.
+    """
+    # print the results of both models
+    print("Linear equation: y =", round(slope, 4), "x +", round(intercept, 4))
+    print("Linear MAE:", round(mae_linear, 4))
+    print("Polynomial MAE:", round(mae_poly, 4))
+
+    # smaller MAE = smaller average error = better fit
+    if mae_poly < mae_linear:
+        print("The polynomial model fits the data better.")
+    else:
+        print("The linear model fits the data just as well.")
