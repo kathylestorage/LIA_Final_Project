@@ -63,6 +63,26 @@ def line_plot(df):
     fig.tight_layout()
     return fig
 
+def density_plot(df, column):
+    fig, ax = plt.subplots(figsize=(8, 5))
+    sns.kdeplot(data=df, x=column, fill=True, color='teal', ax=ax,
+                label=f"Mean = {df[column].mean():.2f}")
+
+    ax.set_title(f"Distribution of {column}")
+    ax.set_xlabel(column)
+    ax.set_ylabel("Density")
+    ax.grid(alpha=0.3)
+    ax.legend()
+    fig.tight_layout()
+    return fig
+
+def save_figure(fig, name):
+    os.makedirs(output_folder, exist_ok=True)
+    path = os.path.join(output_folder, f"{name}.png")
+    fig.savefig(path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    print(f"Saved {path}")
+    return path
 
 
 
