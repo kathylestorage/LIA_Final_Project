@@ -1,5 +1,5 @@
 # @author: Kathy Le
-
+import
 import pandas as pd
 
 FILE = "marine_life_dataset.csv" #File name from Kaggle
@@ -46,22 +46,18 @@ def examine_data(df):
      print(df.describe())
 
 def process_data(df):
-     """Clean the data: fix types, remove duplicates, handle missing and invalid values."""
+     """Clean the data: fix types, remove duplicates, handle missing and invalid values"""
      df = df.copy()
      n_start = len(df)
 
      #1. Remove exact duplicate rows
      df = df.drop_duplicates()
 
-     #2. Convert date column to datetime, values that can't be parsed become NaT
-     df[DATE_COL] = pd.to_datetime(df[DATE_COL], errors="coerce")
-
-     #3. Force analysis columns to numeric, text that is invalid becomes NaN
-     for col in (SST_COL, PH_COL, SPECIES_COL):
-          df[col] = pd.to_numeric(df[col], errors="coerce")
+     #2. Convert date column to datetime, values that cannot be parsed become NaT
+     df[DATE_COL] = pd.to_datetime(df[DATE_COL], errors = "coerce")
 
      #4. Drop rows missing any variable needed for the analysis
-     df = df.dropna(subset=[DATE_COL, SST_COL, PH_COL, SPECIES_COL])
+     df = df.dropna(subset = [DATE_COL, SST_COL, PH_COL, SPECIES_COL])
 
      #5. Remove physically invalid values
      for col, (low, high) in VALID_RANGES.items():
@@ -69,3 +65,13 @@ def process_data(df):
                df = df[df[col] >= low]
           if high is not None:
                df = df[df[col] <= high]
+
+     #6. Create useful derived features
+     df["Year"] = df[DATE_COL].dt.year
+     df["Month"] = df[DATE_COL].dt.month
+
+     #7. Reset index and report what was removed
+     df = df.reset_index(drop = True)
+     print(f"\nCleaning complete: {n_start} -> {len(df)} rows")
+           f"({n_start - len(df)} removed)")
+     return df
