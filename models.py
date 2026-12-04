@@ -55,3 +55,19 @@ def linear_model(X,y):
     intercept = model.intercept_
     mae = calculate_mae(y, y_predict)
     return slope, intercept, y_predict, mae
+
+def poly_model(X, y, degree):
+
+    # add x2, x3...columns to X
+    poly = PolynomialFeatures(degree=degree)
+    X_poly = poly.fit_transform(X)
+
+    #create/train model
+    model = LinearRegression()
+    model.fit(X_poly, y)
+
+    # predict y for every x
+    y_predict = model.predict(X_poly)
+
+    mae = calculate_mae(y, y_predict) #call
+    return y_predict, mae
