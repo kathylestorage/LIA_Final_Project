@@ -1,5 +1,6 @@
 # models.py
 # @author: Melanie Pasternak
+# Linear and polynomial regression models for the ocean data
 
 import numpy as np
 from sklearn.linear_model import LinearRegression
@@ -7,7 +8,6 @@ from sklearn.preprocessing import PolynomialFeatures
 
 
 def prepare_xy(x_values, y_values):
-
     """Changes the two lists into NumPy arrays for scikit-learn.
     x_values = temperatures, y_values = pH values.
     """
@@ -27,7 +27,7 @@ def calculate_mae(measured, predicted):
     # find the error for each point (measured - predicted)
     errors = []
     for i in range(len(measured)):
-        errors.append(abs(measured[i] - predicted[i]))
+        errors.append(measured[i] - predicted[i])
 
     # add up the size of each error
     total_error = 0
@@ -41,11 +41,14 @@ def calculate_mae(measured, predicted):
 
 
 def linear_model(X,y):
-    """Linear Regression model with polynomial features"""
+    """Fits a straight line to the data and returns the slope,
+    intercept, predictions and MAE.
+
+    """
 
     model = LinearRegression() # create the model
 
-    # train it:
+    ## train it: find the best slope and intercept
     model.fit(X, y)
 
     # predict y for every x
@@ -55,6 +58,7 @@ def linear_model(X,y):
     intercept = model.intercept_
     mae = calculate_mae(y, y_predict)
     return slope, intercept, y_predict, mae
+
 
 def poly_model(X, y, degree):
     """Fits a polynomial curve to the data and returns the
@@ -74,6 +78,7 @@ def poly_model(X, y, degree):
 
     mae = calculate_mae(y, y_predict) # average error of the curve
     return y_predict, mae
+
 
 def compare_models(slope, intercept, mae_linear, mae_poly):
     """Prints the linear equation and both MAEs, then says
