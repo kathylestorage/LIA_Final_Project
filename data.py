@@ -28,7 +28,7 @@ def load_data(path=FILE):
      print(f"Loaded {df.shape[0]} rows and {df.shape[1]} columns from {path}")
      return df
 
-def examine_data(df):
+def describe_data(df):
      """Print an overview of the data: columns, types, missing values, statistics"""
      print("\n--- First 5 rows ---")
      print(df.head())
@@ -45,7 +45,7 @@ def examine_data(df):
      print("\n--- Summary statistics (numeric columns) ---")
      print(df.describe())
 
-def process_data(df):
+def clean_data(df):
      """Clean the data: fix types, remove duplicates, handle missing and invalid values"""
      df = df.copy()
      n_start = len(df)
@@ -76,10 +76,20 @@ def process_data(df):
            f"({n_start - len(df)} removed)")
      return df
 
+def save_results(df, results, path):
+     """Write the data and model results yo a CSV file using open() and write ()"""
+     with open(path, "w") as f:
+         f.write(",".join(df.columns) + "\n")
+         for _, row in df.iterrows():
+              f.write(",".join([str(v) for v in row]) + "\n")
+         f.write("\nMetric, Value\n")
+         for name, value in results.items():
+              f.write(f"{name}: {value}\n")
+
 def main():
      data = load_data()
-     examine_data(data)
-     processed = process_data(data)
+     describe_data(data)
+     processed = clean_data(data)
      print(processed.head())
 
 main()
