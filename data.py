@@ -79,7 +79,7 @@ def clean_data(df):
 
      #7. Reset index and report how many rows were removed
      df = df.reset_index(drop = True)
-     print(f"\nCleaning complete: {n_start} -> {len(df)} rows")
+     print(f"\nCleaning complete: {n_start} -> {len(df)} rows"
            f"({n_start - len(df)} removed)")
      return df
 
