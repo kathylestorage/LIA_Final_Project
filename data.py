@@ -1,17 +1,20 @@
 # @author: Kathy Le
-import
+
+"""Data handling for the ocean climate analysis: load, describe, clean and save"""
+from tarfile import data_filter
+
 import pandas as pd
 
-FILE = "marine_life_dataset.csv" #File name from Kaggle
+FILE = "marine_life_dataset.csv" #File name from Kaggle, raw dataset
 
-#Columns used in analysis
+#Columns used in analysis (match CSV headers)
 
 DATE_COL = "Date"
 SST_COL = "SST (°C)"
 PH_COL = "pH level"
 SPECIES_COL = "Species Observed"
 
-#Physically plausible ranges, which allows us to determine invalid values
+#Physically plausible ranges, which allows us to detect invalid values
 
 VALID_RANGES = {
      SST_COL: (-2, 40),       #Because seawater freezes near -2°C, surface is rarely above 40 °C
@@ -29,7 +32,7 @@ def load_data(path=FILE):
      return df
 
 def describe_data(df):
-     """Print an overview of the data: columns, types, missing values, statistics"""
+     """Print an overview: columns, types, missing values, duplicates, statistics"""
      print("\n--- First 5 rows ---")
      print(df.head())
 
@@ -47,37 +50,41 @@ def describe_data(df):
 
 def clean_data(df):
      """Clean the data: fix types, remove duplicates, handle missing and invalid values"""
-     df = df.copy()
+     df = df.copy() #work on copy so the raw data is not modified
      n_start = len(df)
 
-     #1. Remove exact duplicate rows
+     #1. Remove exact duplicate rows (repeated rows make the regression biased)
      df = df.drop_duplicates()
 
      #2. Convert date column to datetime, values that cannot be parsed become NaT
      df[DATE_COL] = pd.to_datetime(df[DATE_COL], errors = "coerce")
 
+     #3. Force analysis columns to numbers, invalid text becomes NaN instead of crashing
+     for col in (SST_COL, PH_COL, SPECIES_COL):
+          df[col] = pd.to_numeric(df[col], errors = "coerce")
+
      #4. Drop rows missing any variable needed for the analysis
      df = df.dropna(subset = [DATE_COL, SST_COL, PH_COL, SPECIES_COL])
 
-     #5. Remove physically invalid values
+     #5. Remove physically invalid values (None = no limit on that side)
      for col, (low, high) in VALID_RANGES.items():
           if low is not None:
                df = df[df[col] >= low]
           if high is not None:
                df = df[df[col] <= high]
 
-     #6. Create useful derived features
+     #6. Create derived columns for the line plot
      df["Year"] = df[DATE_COL].dt.year
      df["Month"] = df[DATE_COL].dt.month
 
-     #7. Reset index and report what was removed
+     #7. Reset index and report how many rows were removed
      df = df.reset_index(drop = True)
      print(f"\nCleaning complete: {n_start} -> {len(df)} rows")
            f"({n_start - len(df)} removed)")
      return df
 
 def save_results(df, results, path):
-     """Write the data and model results yo a CSV file using open() and write ()"""
+     """Write the data and model results to a CSV file using open() and write ()"""
      with open(path, "w") as f:
          f.write(",".join(df.columns) + "\n")
          for _, row in df.iterrows():
