@@ -9,17 +9,17 @@ FILE = "marine_life_dataset.csv" #File name from Kaggle, raw dataset
 
 #Columns used in analysis (match CSV headers)
 
-DATE_COL = "Date"
-SST_COL = "SST (°C)"
-PH_COL = "pH level"
-SPECIES_COL = "Species Observed"
+date_col = "Date"
+sst_col = "SST (°C)"
+pH_col = "pH level"
+species_col = "Species Observed"
 
 #Physically plausible ranges, which allows us to detect invalid values
 
 VALID_RANGES = {
-     SST_COL: (-2, 40),       #Because seawater freezes near -2°C, surface is rarely above 40 °C
-     PH_COL: (7.0, 9.0),      #Because pH of the open ocean is roughly 7.5-8.4
-     SPECIES_COL: (0, None),  #A count cannot be negative
+     sst_col: (-2, 40),       #Because seawater freezes near -2°C, surface is rarely above 40 °C
+     pH_col: (7.0, 9.0),      #Because pH of the open ocean is roughly 7.5-8.4
+     species_col: (0, None),  #A count cannot be negative
 }
 
 def load_data(path=FILE):
@@ -57,14 +57,14 @@ def clean_data(df):
      df = df.drop_duplicates()
 
      #2. Convert date column to datetime, values that cannot be parsed become NaT
-     df[DATE_COL] = pd.to_datetime(df[DATE_COL], errors = "coerce")
+     df[date_col] = pd.to_datetime(df[date_col], errors = "coerce")
 
      #3. Force analysis columns to numbers, invalid text becomes NaN instead of crashing
-     for col in (SST_COL, PH_COL, SPECIES_COL):
+     for col in (sst_col, pH_col, species_col):
           df[col] = pd.to_numeric(df[col], errors = "coerce")
 
      #4. Drop rows missing any variable needed for the analysis
-     df = df.dropna(subset = [DATE_COL, SST_COL, PH_COL, SPECIES_COL])
+     df = df.dropna(subset = [date_col, sst_col, pH_col, species_col])
 
      #5. Remove physically invalid values (None = no limit on that side)
      for col, (low, high) in VALID_RANGES.items():
@@ -74,8 +74,8 @@ def clean_data(df):
                df = df[df[col] <= high]
 
      #6. Create derived columns for the line plot
-     df["Year"] = df[DATE_COL].dt.year
-     df["Month"] = df[DATE_COL].dt.month
+     df["Year"] = df[date_col].dt.year
+     df["Month"] = df[date_col].dt.month
 
      #7. Reset index and report how many rows were removed
      df = df.reset_index(drop = True)
