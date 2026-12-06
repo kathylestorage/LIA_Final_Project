@@ -20,7 +20,7 @@ import seaborn as sns
 
 # column names in the cleaned data (check if Kathy has the same variables)
 date_col = 'Date'
-sst_col = 'SST(°C)'
+sst_col = 'SST (°C)'
 pH_col = 'pH Level'
 
 output_folder = 'figures'
