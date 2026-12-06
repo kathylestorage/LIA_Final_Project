@@ -17,28 +17,8 @@ def main ():
 
     # ---- Melanie: regression models ----
 
-    x, y = prepare_xy(clean_df)
-    lin_results = linear_model(x, y)
-
-    best_degree = 3 #tested among degrees (2, 3, 4)
-    poly_results = poly_model(x, y, best_degree)
-
-    #Adjust if compare_models expects a combined dict/list of results
-    results = {"linear": lin_results, "poly": poly_results}
-    compare_models(results)
 
     # ---- Andrea : plots ----
-
-    #Adjust fig variables/arguments if scatter_plot or line_plot return/don't return a figure
-    scatter_fig = scatter_plot(clean_df, results)
-    save_figure(scatter_fig, "scatter_plot.png")
-
-    line_fig = line_plot(clean_df)
-    save_figure(line_fig, "line_plot.png")
-
-    #Replace "numeric_column_name" with the actual column name used for density_plot
-    density_fig = density_plot(clean_df, "numeric_column_name")
-    save_figure(density_fig, "density_plot.png")
 
 
     # ---- Kathy: save results ----
