@@ -28,4 +28,10 @@ def main ():
 
     # ---- Kathy: save results ----
 
-    pass
+    summary = {"slope": slope, "intercept": intercept, "degree": best_degree,
+               "mae_linear": mae_linear, "mae_poly": mae_poly}
+
+    save_results(clean_df, summary, "results.csv")
+
+
+main()
