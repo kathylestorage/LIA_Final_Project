@@ -2,7 +2,7 @@
 # @author: Kathy Le
 
 """
-Person C:
+Person A:
 
 1) load_data(path): Read the raw CSV with pandas and return it
 2) clean_data(df): Keep the columns needed, drop or fill missing and invalid
