@@ -20,7 +20,7 @@ import seaborn as sns
 
 # column names in the cleaned data (check if Kathy has the same variables)
 date_col = 'Date'
-sst_col = 'SST'
+sst_col = 'SST(°C)'
 pH_col = 'pH Level'
 
 output_folder = 'figures'
@@ -82,7 +82,7 @@ def line_plot(df):
 
 def density_plot(df, column):
     """Density plot of one numeric column using seaborn.kdeplot().
-    column: name of the column to plot (can be SST or pH level, etc.
+    column: name of the column to plot (can be SST or pH level, etc.)
     Returns the matplotlib figure.
     """
     fig, ax = plt.subplots(figsize=(8, 5))
