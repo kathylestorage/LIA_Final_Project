@@ -12,16 +12,17 @@ def main ():
 
     # ---- Melanie: regression models ----
     x, y = prepare_xy(clean_df[sst_col], clean_df[pH_col])
-    slope, intercept, y_linear, mae_linear = linear_model(x, y)
+    slope, intercept, y_linear, mae_linear, r2_linear = linear_model(x, y)
 
-    best_degree = 2  # degrees 2, 3, 4 all gave almost the same MAE
-    y_poly, mae_poly = poly_model(x, y, best_degree)
-    compare_models(slope, intercept, mae_linear, mae_poly)
+    best_degree = 2  # degrees 2, 3, 4 all gave almost the same MAE and R²
+    y_poly, mae_poly, r2_poly = poly_model(x, y, best_degree)
+    compare_models(slope, intercept, mae_linear, mae_poly, r2_linear, r2_poly)
 
     # collect results for the plots and the results file
     results = {"x": x, "y_linear": y_linear, "y_poly": y_poly,
                "degree": best_degree, "slope": slope, "intercept": intercept,
-               "mae_linear": mae_linear, "mae_poly": mae_poly}
+               "mae_linear": mae_linear, "mae_poly": mae_poly,
+               "r2_linear": r2_linear, "r2_poly": r2_poly}
     # ---- Andrea : plots ----
 
     # ---- Kathy: save results ----

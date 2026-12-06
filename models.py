@@ -42,7 +42,7 @@ def calculate_mae(measured, predicted):
 
 def linear_model(X,y):
     """Fits a straight line to the data and returns the slope,
-    intercept, predictions and MAE.
+    intercept, predictions and MAE and R².
 
     """
 
@@ -56,13 +56,14 @@ def linear_model(X,y):
 
     slope = model.coef_[0]
     intercept = model.intercept_
-    mae = calculate_mae(y, y_predict)
-    return slope, intercept, y_predict, mae
+    mae = calculate_mae(y, y_predict)  # average error
+    r2 = model.score(X, y)  # R²: fit score from 0 to 1
+    return slope, intercept, y_predict, mae, r2
 
 
 def poly_model(X, y, degree):
     """Fits a polynomial curve to the data and returns the
-        predictions and MAE.
+        predictions, MAE and R².
     """
 
     # add x², x³...columns to X
@@ -77,20 +78,20 @@ def poly_model(X, y, degree):
     y_predict = model.predict(X_poly)
 
     mae = calculate_mae(y, y_predict) # average error of the curve
-    return y_predict, mae
+    r2 = model.score(X_poly, y) # R² of the curve
+    return y_predict, mae, r2
 
 
-def compare_models(slope, intercept, mae_linear, mae_poly):
-    """Prints the linear equation and both MAEs, then says
-    which model fits the data better.
-    """
+def compare_models(slope, intercept, mae_linear, mae_poly, r2_linear, r2_poly):
+    """Prints the linear equation, the MAE and R² of both models,
+    then says which model fits the data better."""
     # print the results of both models
     print("Linear equation: y =", round(slope, 4), "x +", round(intercept, 4))
-    print("Linear MAE:", round(mae_linear, 4))
-    print("Polynomial MAE:", round(mae_poly, 4))
+    print("Linear MAE:", round(mae_linear, 4), " R²:", round(r2_linear, 3))
+    print("Polynomial MAE:", round(mae_poly, 4), " R²:", round(r2_poly, 3))
 
-    # smaller MAE = smaller average error = better fit
-    if mae_poly < mae_linear:
+    # smaller MAE and bigger R² = better fit
+    if mae_poly < mae_linear and r2_poly > r2_linear:
         print("The polynomial model fits the data better.")
     else:
         print("The linear model fits the data just as well.")
