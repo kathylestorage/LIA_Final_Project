@@ -28,5 +28,4 @@ def main ():
 
     save_results(clean_df, summary, "results.csv")
 
-if __name__ == "__main__":
-    main()
+main()
