@@ -1,17 +1,33 @@
+#data.py
 # @author: Kathy Le
+
+"""
+Person A:
+
+1) load_data(path): Read the raw CSV with pandas and return it
+2) clean_data(df): Keep the columns needed, drop or fill missing and invalid
+values, fix units
+3) describe_data(df):Print the shape, column names, and basic stats
+(mean, min, max)
+4) save_results(df, results, path): Write results to a CSV using open()
+and write()
+
+
+
+"""
 
 """Data handling for the ocean climate analysis: load, describe, clean and save"""
 from tarfile import data_filter
 
 import pandas as pd
 
-FILE = "marine_life_dataset.csv" #File name from Kaggle, raw dataset
+FILE = "realistic_ocean_climate_dataset.csv" #File name from Kaggle, raw dataset
 
 #Columns used in analysis (match CSV headers)
 
 date_col = "Date"
 sst_col = "SST (°C)"
-pH_col = "pH level"
+pH_col = "pH Level"
 species_col = "Species Observed"
 
 #Physically plausible ranges, which allows us to detect invalid values
@@ -93,10 +109,4 @@ def save_results(df, results, path):
          for name, value in results.items():
               f.write(f"{name}: {value}\n")
 
-def main():
-     data = load_data()
-     describe_data(data)
-     processed = clean_data(data)
-     print(processed.head())
 
-main()

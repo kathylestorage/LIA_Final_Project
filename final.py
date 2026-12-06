@@ -23,10 +23,9 @@ def main ():
                "degree": best_degree, "slope": slope, "intercept": intercept,
                "mae_linear": mae_linear, "mae_poly": mae_poly,
                "r2_linear": r2_linear, "r2_poly": r2_poly}
+
     # ---- Andrea : plots ----
 
     # ---- Kathy: save results ----
 
     pass
-
-main()
