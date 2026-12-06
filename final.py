@@ -23,9 +23,10 @@ def main ():
 
     # ---- Kathy: save results ----
 
-    save_results(clean_df, results, "results.csv")
+    summary = {"slope": slope, "intercept": intercept, "degree": best_degree,
+               "mae_linear": mae_linear, "mae_poly": mae_poly}
 
-    pass
+    save_results(clean_df, summary, "results.csv")
 
 if __name__ == "__main__":
     main()
