@@ -1,4 +1,4 @@
-# main.py
+ # main.py
 # @ authors: Kathy Le, Melanie Pasternak and Andrea Orozco
 
 from data import load_data, clean_data, describe_data, save_results, sst_col, pH_col
@@ -29,6 +29,17 @@ def main ():
                "r2_linear": r2_linear, "r2_poly": r2_poly}
 
     # ---- Andrea : plots ----
+    fig1 = scatter_plot(clean_df, results)
+    save_figure(fig1, "scatter_pH_vs_SST")
+
+    fig2 = line_plot(clean_df)
+    save_figure(fig2, "monthly_SST_pH")
+
+    fig3 = density_plot(clean_df, sst_col)
+    save_figure(fig3, "density_SST")
+
+    fig4 = density_plot(clean_df, pH_col)
+    save_figure(fig4, "density_pH")
 
     # ---- Kathy: save results ----
 
