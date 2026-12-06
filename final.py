@@ -10,6 +10,10 @@ def main ():
        regression models, makes the plots and saves the results."""
     # ---- Kathy : load & clean data ----
 
+    raw_df = load_data("realistic_ocean_climate_dataset.csv")
+    clean_df = clean_data(raw_df)
+    describe_data(clean_df)
+
     # ---- Melanie: regression models ----
     x, y = prepare_xy(clean_df[sst_col], clean_df[pH_col])
     slope, intercept, y_linear, mae_linear, r2_linear = linear_model(x, y)
