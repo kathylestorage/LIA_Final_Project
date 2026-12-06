@@ -26,8 +26,8 @@ FILE = "realistic_ocean_climate_dataset.csv" #File name from Kaggle, raw dataset
 #Columns used in analysis (match CSV headers)
 
 date_col = "Date"
-sst_col = "SST (°C)"
-pH_col = "pH level"
+sst_col = "SST (℃)"
+pH_col = "pH Level"
 species_col = "Species Observed"
 
 #Physically plausible ranges, which allows us to detect invalid values
