@@ -1,4 +1,4 @@
- # main.py
+ # final.py
 # @ authors: Kathy Le, Melanie Pasternak and Andrea Orozco
 
 from data import load_data, clean_data, describe_data, save_results, sst_col, pH_col
